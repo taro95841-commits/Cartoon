@@ -16,7 +16,10 @@ jobs:
           if [ -z "$SETTINGS" ]; then echo "settings.gradle not found"; exit 1; fi
           ROOT=$(dirname "$SETTINGS")
           echo "GRADLE_ROOT=$ROOT" >> $GITHUB_ENV
-          echo "Gradle root: $ROOT"
+      - name: Install Android SDK 35
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" || true
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
