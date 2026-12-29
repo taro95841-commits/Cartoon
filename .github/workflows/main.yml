@@ -1,4 +1,4 @@
-name: Build UltraTubeStudio v60 MAX APK
+name: Build UltraTubeStudio v61 MAX APK
 on:
   push:
     branches: [ main, master ]
@@ -9,32 +9,25 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-
       - name: Extract ZIP & locate Gradle root
         run: |
-          for z in *.zip; do
-            if [ -f "$z" ]; then unzip -o -q "$z"; fi
-          done
+          for z in *.zip; do [ -f "$z" ] && unzip -o -q "$z"; done
           SETTINGS=$(find . -name settings.gradle | head -1)
           if [ -z "$SETTINGS" ]; then echo "settings.gradle not found"; exit 1; fi
           ROOT=$(dirname "$SETTINGS")
           echo "GRADLE_ROOT=$ROOT" >> $GITHUB_ENV
           echo "Gradle root: $ROOT"
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
       - name: Build Debug APK
         working-directory: ${{ env.GRADLE_ROOT }}
         run: gradle assembleDebug --no-daemon --stacktrace
-
       - uses: actions/upload-artifact@v4
         with:
-          name: UltraTubeStudio-v60-MAX-APK
+          name: UltraTubeStudio-v61-MAX-APK
           path: ${{ env.GRADLE_ROOT }}/app/build/outputs/apk/debug/*.apk
