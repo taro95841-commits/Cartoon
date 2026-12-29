@@ -1,4 +1,4 @@
-name: Build UltraTubeStudio v61 MAX APK
+name: Build UltraTubeStudio v62 MAX APK
 on:
   push:
     branches: [ main, master ]
@@ -29,5 +29,5 @@ jobs:
         run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: UltraTubeStudio-v61-MAX-APK
+          name: UltraTubeStudio-v62-MAX-APK
           path: ${{ env.GRADLE_ROOT }}/app/build/outputs/apk/debug/*.apk
