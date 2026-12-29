@@ -1,9 +1,8 @@
-name: Build UltraTubeStudio v63 MAX APK
+name: Build UltraTubeStudio v64 MAX APK
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -16,7 +15,6 @@ jobs:
           if [ -z "$SETTINGS" ]; then echo "settings.gradle not found"; exit 1; fi
           ROOT=$(dirname "$SETTINGS")
           echo "GRADLE_ROOT=$ROOT" >> $GITHUB_ENV
-          echo "Gradle root: $ROOT"
       - name: Install Android SDK 35
         run: |
           yes | sdkmanager --licenses || true
@@ -33,5 +31,5 @@ jobs:
         run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: UltraTubeStudio-v63-MAX-APK
+          name: UltraTubeStudio-v64-MAX-APK
           path: ${{ env.GRADLE_ROOT }}/app/build/outputs/apk/debug/*.apk
